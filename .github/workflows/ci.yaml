@@ -61,6 +61,10 @@ jobs:
           output: nixosConfigurations.athenas.config.system.build.toplevel
           runsOn: ubuntu-latest
         - hostPlatform: x86_64-linux
+          hostname: elpis
+          output: nixosConfigurations.elpis.config.system.build.toplevel
+          runsOn: ubuntu-latest
+        - hostPlatform: x86_64-linux
           hostname: pandora
           output: nixosConfigurations.pandora.config.system.build.toplevel
           runsOn: ubuntu-latest

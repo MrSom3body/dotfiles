@@ -30,6 +30,10 @@ let
     devices = mkDevices [
       # desktops
       {
+        name = "elpis";
+        id = "2DSBRZS-URTJIPN-U26BZD4-3S35O7E-DMJ5OKA-PCDF7X6-TJBOSMD-XXK5JAI";
+      }
+      {
         name = "promethea";
         id = "AP5MA4O-QAA6MHI-QWUVRGD-TBORCCJ-UVZ336J-3KDDMVZ-EBFWUIZ-NXJ3AQ5";
       }

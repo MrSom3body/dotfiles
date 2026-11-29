@@ -7,8 +7,6 @@ in
 {
   flake.modules.nixos.nixos = { config, pkgs, ... }: {
     boot = {
-      initrd.systemd.enable = true;
-
       kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
 
       consoleLogLevel = 3;

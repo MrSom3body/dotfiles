@@ -1,4 +1,4 @@
-{ config, ... }:
+{ inputs, config, ... }:
 let
   flakeConfig = config;
   modules = [
@@ -35,7 +35,11 @@ in
     nixosConfigurations.elpis = flakeConfig.flake.lib.mkSystems.linux "elpis";
     modules = {
       nixos."hosts/elpis" = {
-        imports = flakeConfig.flake.lib.loadNixosAndHmModules flakeConfig modules;
+        imports = (flakeConfig.flake.lib.loadNixosAndHmModules flakeConfig modules) ++ [
+          inputs.nixos-hardware.nixosModules.common-pc
+          (inputs.nixos-hardware + "/common/cpu/intel/coffee-lake")
+          (inputs.nixos-hardware + "/common/gpu/nvidia/pascal")
+        ];
 
         security.tpm2.enable = true;
 

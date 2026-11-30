@@ -1,13 +1,11 @@
-{ inputs, ... }: {
+_: {
   flake.modules = {
-    nixos.nixos = { pkgs, ... }: {
-      environment.systemPackages = [ inputs.helix.packages.${pkgs.stdenv.hostPlatform.system}.helix ];
-    };
+    nixos.nixos = { pkgs, ... }: { environment.systemPackages = [ pkgs.helix ]; };
 
     homeManager.homeManager = { pkgs, ... }: {
       programs.helix = {
         enable = true;
-        package = inputs.helix.packages.${pkgs.stdenv.hostPlatform.system}.helix;
+        package = pkgs.helix;
 
         settings = {
           editor = {

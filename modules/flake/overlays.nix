@@ -15,6 +15,23 @@ let
     #     '' (if noOverride then pkg else pkg.overrideAttrs overrideArgs);
     # in
     {
+      # TODO remove when https://github.com/helix-editor/helix/issues/16347 gets fixed
+      helix = inputs.helix.packages.${final.stdenv.hostPlatform.system}.default.override {
+        grammarOverlays = [
+          (_final: previous: {
+            perl = previous.perl.overrideAttrs (_old: {
+              version = "aa5600c8df1eb9ed111db72e20c741dd73ec336a";
+              src = fetchTree {
+                type = "github";
+                owner = "tree-sitter-perl";
+                repo = "tree-sitter-perl";
+                rev = "aa5600c8df1eb9ed111db72e20c741dd73ec336a";
+              };
+            });
+          })
+        ];
+      };
+
       obsidian = prev.obsidian.overrideAttrs (oldAttrs: {
         postInstall = (oldAttrs.postInstall or "") + ''
           wrapProgram $out/bin/obsidian \

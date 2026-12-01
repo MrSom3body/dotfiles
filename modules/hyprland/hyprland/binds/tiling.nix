@@ -49,7 +49,7 @@
         {
           _args = [
             "SUPER + SHIFT + G"
-            (lua "hl.dsp.group.lock_active({ action = \"toggle\" })")
+            (lua "hl.dsp.group.lock({ action = \"toggle\" })")
             (desc "Lock or unlock active group")
           ];
         }

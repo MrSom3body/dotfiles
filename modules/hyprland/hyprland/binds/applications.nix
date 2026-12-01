@@ -152,25 +152,46 @@ in
         [
           {
             workspace = "special:spotify";
-            on_created_empty = "uwsm app -- spotify";
             gaps_out = gaps;
           }
           {
             workspace = "special:monitor";
-            on_created_empty = "uwsm app -- xdg-terminal-exec btop";
             gaps_out = gaps;
           }
           {
             workspace = "special:discord";
-            on_created_empty = "uwsm app -- vesktop";
             gaps_out = gaps;
           }
           {
             workspace = "special:todo";
-            on_created_empty = "uwsm app -- lunatask";
             gaps_out = gaps;
           }
         ];
+
+      settings.on = [
+        {
+          _args = [
+            "workspace.created"
+            (lib.generators.mkLuaInline /* lua */ ''
+              function(ws)
+                if not ws.is_empty then return end
+
+                local workspace_programs = {
+                  ["special:spotify"] = "uwsm app -- spotify",
+                  ["special:monitor"] = "uwsm app -- xdg-terminal-exec btop",
+                  ["special:discord"] = "uwsm app -- vesktop",
+                  ["special:todo"] = "uwsm app -- lunatask",
+                }
+
+                local cmd = workspace_programs[ws.addressable_name]
+                if not cmd then return end
+
+                hl.exec_cmd(cmd, { workspace = ws.addressable_name .. " silent" })
+              end
+            '')
+          ];
+        }
+      ];
     };
   };
 }

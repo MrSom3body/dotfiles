@@ -180,7 +180,7 @@ in
                   ["special:spotify"] = "uwsm app -- spotify",
                   ["special:monitor"] = "uwsm app -- xdg-terminal-exec btop",
                   ["special:discord"] = "uwsm app -- vesktop",
-                  ["special:todo"] = "uwsm app -- lunatask",
+                  ["special:todo"] = "uwsm app -- io.github.alainm23.planify",
                 }
 
                 local cmd = workspace_programs[ws.addressable_name]

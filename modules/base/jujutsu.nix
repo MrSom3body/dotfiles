@@ -9,10 +9,6 @@ in
       settings = {
         user = { inherit (meta.users.karun) name email; };
 
-        git = {
-          sign-on-push = true;
-        };
-
         signing = {
           backend = "gpg";
           inherit (meta.users.karun) key;
@@ -42,7 +38,11 @@ in
           ];
         };
 
-        revsets.bookmark-advance-to = "closest_pushable(@)";
+        revsets = {
+          git-sign-on-push = "~signed() & mine()";
+          bookmark-advance-to = "closest_pushable(@)";
+        };
+
         revset-aliases."closest_pushable(to)" = ''
           heads(::to & mutable() & ~description(exact:"") & (~empty() | merges()))
         '';

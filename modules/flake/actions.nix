@@ -41,7 +41,7 @@ let
     nix-diff-action = "natsukium/nix-diff-action@98f606826342376a063160500a3ebf8664d933e9"; # v1.2.1
     alls-green = "re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35"; # v1.3.0
     upload-artifact = "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"; # v7.0.2
-    action-gh-release = "softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3"; # v3.0.4
+    action-gh-release = "softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60"; # v3.0.5
     download-artifact = "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333"; # v8.0.2
     create-pull-request = "peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1"; # v8.1.3
     create-github-app-token = "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc"; # v3.4.0

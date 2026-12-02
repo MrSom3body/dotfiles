@@ -17,7 +17,7 @@
           prompt_padding = 1;
         };
 
-        sessions =
+        session =
           let
             sessionData = config.services.displayManager.sessionData.desktops;
           in

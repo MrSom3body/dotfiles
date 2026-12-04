@@ -53,7 +53,13 @@ in
         };
 
         caddy.virtualHosts."${meta.services.gatus.domain}".extraConfig = ''
-          import anubis unix/${anubisCfg.BIND}
+          handle /api/v1/endpoints/*/external {
+            reverse_proxy localhost:${toString meta.services.gatus.port}
+          }
+
+          handle {
+            import anubis unix/${anubisCfg.BIND}
+          }
         '';
 
         gatus = {

@@ -199,7 +199,7 @@ in
               after = "error";
               run = [
                 ''${lib.getExe pkgs.curl} -s -G -X POST -H "Authorization: Bearer $BORGMATIC_GATUS_TOKEN" "${meta.services.gatus.url}/api/v1/endpoints/backups_${hostName}/external" --data-urlencode "success=false"''
-                ''${lib.getExe pkgs.curl} -s -o /dev/null -u "borgmatic:$(cat ${config.sops.secrets.borgmatic-ntfy-password.path})" -H "Title: Backup failed" -H "Priority: high" -H "Tags: ${hostName},borgmatic,rotating_light" -d "Backup failed on ${hostName}: {error}" "${meta.services.ntfy.url}/alerts"''
+                ''${lib.getExe pkgs.curl} -s -o /dev/null -u "borgmatic:$(cat ${config.sops.secrets.borgmatic-ntfy-password.path})" -H "Title: Backup failed" -H "Priority: high" -H "Tags: ${hostName},borgmatic,rotating_light" -d "Backup failed on ${hostName}: "{error} "${meta.services.ntfy.url}/alerts"''
               ];
             }
           ];

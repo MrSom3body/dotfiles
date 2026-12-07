@@ -16,7 +16,7 @@ in
             enable = true;
             color = "dark cyan";
             addresses = [ email ];
-            collections = [ "5ff7c5b5-503e-465d-bede-fc49b55f9168" ];
+            collections = [ "contacts" ];
           };
           remote = {
             type = "carddav";

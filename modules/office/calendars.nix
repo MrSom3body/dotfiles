@@ -7,7 +7,7 @@ let
   inherit (meta.users.karun) email;
 in
 {
-  flake.modules.homeManager.office = { config, ... }: {
+  flake.modules.homeManager.office = { pkgs, config, ... }: {
     sops.secrets.dav-password.sopsFile = ../../secrets/user/calendars.yaml;
     sops.secrets.wallos-api-key.sopsFile = ../../secrets/user/calendars.yaml;
 
@@ -33,10 +33,19 @@ in
           };
           pimsync = {
             enable = true;
-            extraPairDirectives = singleton {
-              name = "collections";
-              params = [ "all" ];
-            };
+            extraPairDirectives = [
+              {
+                name = "collections";
+                params = [ "all" ];
+              }
+              {
+                name = "conflict_resolution";
+                params = [
+                  "cmd"
+                  (lib.getExe pkgs.meld)
+                ];
+              }
+            ];
           };
         };
 

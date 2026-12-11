@@ -15,6 +15,7 @@ let
     "antigravity-cli"
     "atuin"
     "bluetooth"
+    "claude-code"
     "copilot-cli"
     # "design"
     "distrobox"

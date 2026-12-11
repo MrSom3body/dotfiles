@@ -5,18 +5,7 @@
   "gitIgnoredAuthors": [
     "261862837+MrSom3body-Bot[bot]@users.noreply.github.com"
   ],
-  "enabledManagers": ["custom.regex", "nix"],
-  "nix": {
-    "enabled": true
-  },
-  "lockFileMaintenance": {
-    "enabled": true,
-    "schedule": ["* 3-9 * * *"],
-    "commitMessageAction": "update",
-    "prBodyDefinitions": {
-      "Change": "All flake inputs updated"
-    }
-  },
+  "enabledManagers": ["custom.regex"],
   "customManagers": [
     {
       "customType": "regex",
@@ -35,23 +24,6 @@
       "automerge": false,
       "pinDigests": true,
       "commitMessagePrefix": "actions:",
-      "addLabels": ["dependencies", "automated"]
-    },
-    {
-      "matchManagers": ["nix"],
-      "automerge": true,
-      "automergeType": "pr",
-      "automergeStrategy": "rebase",
-      "commitMessagePrefix": "flake.lock:",
-      "prBodyNotes": ["This PR updates nix flake inputs."],
-      "addLabels": ["dependencies", "automated"]
-    },
-    {
-      "matchUpdateTypes": ["lockFileMaintenance"],
-      "automerge": true,
-      "automergeType": "pr",
-      "automergeStrategy": "rebase",
-      "commitMessagePrefix": "flake.lock:",
       "addLabels": ["dependencies", "automated"]
     }
   ]

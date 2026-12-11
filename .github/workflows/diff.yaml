@@ -89,5 +89,6 @@ name: Diff
 'on':
   pull_request:
     paths:
-    - flake.lock
+    - .tack/pins.lock.json
+    - .tack/pins.toml
   workflow_dispatch: {}

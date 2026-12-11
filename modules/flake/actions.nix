@@ -261,7 +261,10 @@ in
       ".github/workflows/diff.yaml" = {
         name = "Diff";
         on = {
-          pull_request.paths = [ "flake.lock" ];
+          pull_request.paths = [
+            ".tack/pins.lock.json"
+            ".tack/pins.toml"
+          ];
           workflow_dispatch = { };
         };
 
@@ -418,13 +421,53 @@ in
         };
       };
 
+      ".github/workflows/update-pins.yaml" = {
+        name = "Update pins";
+        on = {
+          schedule = [ { cron = "0 3 * * *"; } ];
+          workflow_dispatch = { };
+        };
+
+        concurrency = {
+          group = "update-pins";
+          cancel-in-progress = false;
+        };
+
+        jobs.update-pins = {
+          steps = commonSteps ++ [
+            steps.generateAppToken
+            {
+              name = "Update pins";
+              run = "nix develop --command tack update";
+              env.GH_TOKEN = "\${{ secrets.GITHUB_TOKEN }}";
+            }
+            {
+              name = "Regenerate workflows";
+              run = "nix run .#render-workflows";
+            }
+            (steps.createPullRequest {
+              branch = "update-pins";
+              commit-message = "pins: update";
+              title = "pins: update";
+              body = "This PR updates the tack pins in `.tack/pins.lock.json`.";
+              add-paths = ''
+                .tack/pins.lock.json
+                .github/workflows/*
+              '';
+              labels = ''
+                dependencies
+                automated
+              '';
+            })
+            (steps.automerge "steps.create-pr.outputs.pull-request-number")
+          ];
+        };
+      };
+
       ".github/workflows/regenerate-workflows.yaml" = {
         name = "Regenerate workflows";
         on = {
-          pull_request.paths = [
-            "modules/flake/actions.nix"
-            "flake.lock"
-          ];
+          pull_request.paths = [ "modules/flake/actions.nix" ];
           workflow_dispatch = { };
         };
 

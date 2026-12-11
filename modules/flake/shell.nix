@@ -14,6 +14,7 @@
             ripgrep
             sops
             ssh-to-age
+            tack
             ;
         }
         ++ [

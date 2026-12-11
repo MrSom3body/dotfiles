@@ -21,11 +21,11 @@ todo:
 
 [group("dev")]
 up *inputs:
-    nix flake update {{inputs}} \
-        --flake {{flake}} \
-        --refresh \
-        --commit-lock-file \
-        --commit-lockfile-summary "flake.lock: update {{ if inputs != "" { inputs } else { "" } }}"
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd {{flake}}
+    tack update {{inputs}}
+    git commit -m "pins: update {{ if inputs != "" { inputs } else { "" } }}" -- .tack/pins.lock.json
 
 [group("dev")]
 check *args:

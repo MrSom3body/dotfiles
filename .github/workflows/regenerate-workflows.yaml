@@ -56,7 +56,6 @@ name: Regenerate workflows
   pull_request:
     paths:
     - modules/flake/actions.nix
-    - flake.lock
   workflow_dispatch: {}
 permissions:
   contents: write

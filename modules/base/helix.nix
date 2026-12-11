@@ -54,6 +54,10 @@ _: {
         };
 
         ignores = [
+          # nix
+          "!.tack/"
+
+          # git
           "!.github/"
           "!.gitignore"
           "!.gitattributes"

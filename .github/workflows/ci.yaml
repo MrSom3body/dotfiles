@@ -39,6 +39,8 @@ jobs:
         authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
         extraPullNames: nix-community
         name: som3cache
+    - name: Materialize patched pins
+      run: nix develop --command tack materialize
     - name: Remove unbuildable files
       run: rm -f modules/vmware.nix modules/school/cisco.nix
     - env:
@@ -147,6 +149,8 @@ jobs:
         authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
         extraPullNames: nix-community
         name: som3cache
+    - name: Materialize patched pins
+      run: nix develop --command tack materialize
     - name: nix flake check
       run: nix flake check 'git+file:.'
     - name: nix flake show

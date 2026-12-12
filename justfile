@@ -83,6 +83,9 @@ install hostname ip=hostname:
     mv "$KEYS_DIR/ssh_host_ed25519_key.pub" "$KEYS_DIR/etc/ssh/"
     chmod 600 "$KEYS_DIR/etc/ssh/ssh_host_ed25519_key"
 
+    # nixos-anywhere evaluates locally, so patched pins must be in this store
+    nix develop "{{flake}}" --command tack materialize
+
     nix run github:nix-community/nixos-anywhere -- \
         --flake "{{flake}}#{{hostname}}" \
         --target-host "root@{{ip}}" \

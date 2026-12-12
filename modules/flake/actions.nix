@@ -98,9 +98,9 @@ let
         extraPullNames = "nix-community";
       };
     };
-    removeUnbuildable = {
-      name = "Remove unbuildable files";
-      run = "rm -f modules/vmware.nix modules/school/cisco.nix";
+    materialize = {
+      name = "Materialize patched pins";
+      run = "nix develop --command tack materialize";
     };
     nixFastBuild = flakeAttr: {
       name = "Nix build";
@@ -160,6 +160,7 @@ let
     steps.purge
     steps.installNix
     steps.cachix
+    steps.materialize
   ];
 in
 {

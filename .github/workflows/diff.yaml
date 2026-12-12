@@ -37,6 +37,8 @@ jobs:
         authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
         extraPullNames: nix-community
         name: som3cache
+    - name: Materialize patched pins
+      run: nix develop --command tack materialize
     - name: Generate diff (${{ matrix.attrs.hostname }})
       uses: natsukium/nix-diff-action@98f606826342376a063160500a3ebf8664d933e9
       with:

@@ -31,6 +31,8 @@ jobs:
         authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
         extraPullNames: nix-community
         name: som3cache
+    - name: Materialize patched pins
+      run: nix develop --command tack materialize
     - id: app-token
       name: Generate App Token
       uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc

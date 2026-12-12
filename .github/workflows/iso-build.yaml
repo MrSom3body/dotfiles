@@ -32,6 +32,8 @@ jobs:
         authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
         extraPullNames: nix-community
         name: som3cache
+    - name: Materialize patched pins
+      run: nix develop --command tack materialize
     - env:
         CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
       name: Nix build

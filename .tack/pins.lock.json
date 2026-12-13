@@ -21,7 +21,6 @@
     "nixos-hardware": "github:NixOS/nixos-hardware",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
     "nixpkgs-stable": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst",
-    "rust-overlay": "github:oxalica/rust-overlay",
     "sops-nix": "github:Mic92/sops-nix",
     "spicetify-nix": "github:Gerg-L/spicetify-nix",
     "srvos": "github:nix-community/srvos",
@@ -114,9 +113,9 @@
     "type": "github",
     "owner": "NousResearch",
     "repo": "hermes-agent",
-    "rev": "c754c1e6f45c0bac8669163ae020f81f416725f2",
-    "narHash": "sha256-AdJnv0frUIwpAmVlf9H3SuKmXogIaxq8E1o+vvPKbwM=",
-    "lastModified": 1797174420,
+    "rev": "fc72336501d5b7db330bf984ef57c306ae43b944",
+    "narHash": "sha256-/90oxRu/EBUqH1FjV0zdKQjX8kFwUaFcFO9elP79Phw=",
+    "lastModified": 1797175076,
     "public": true
   },
   "home-manager": {
@@ -305,9 +304,9 @@
     "type": "github",
     "owner": "vicinaehq",
     "repo": "vicinae",
-    "rev": "f381b17ee201391c664cda54e755e8011108b3a7",
-    "narHash": "sha256-WbcsoLrwqgIla0sg8rBsFd6UqBtKPdg3F7oc4W2OMLc=",
-    "lastModified": 1797170020,
+    "rev": "a542bfe02dff2823e0b381b6dfd35c0fba98b893",
+    "narHash": "sha256-YC8ndJoMU5UsuQVetrr9iRnJ8dNk3/I6IBdGYRAHx5w=",
+    "lastModified": 1797176609,
     "public": true
   },
   "vicinae-extensions": {

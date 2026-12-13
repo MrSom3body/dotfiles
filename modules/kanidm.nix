@@ -112,7 +112,7 @@ in
         };
 
         kanidm = {
-          package = pkgs.kanidmWithSecretProvisioning_1_11;
+          package = pkgs.kanidmWithSecretProvisioning_1_12;
           server = {
             enable = true;
             settings = {
@@ -126,6 +126,8 @@ in
                 "127.0.0.1"
                 "::1"
               ];
+              # the nixos module disables these by default, unlike kanidm itself
+              online_backup.versions = 7;
             };
           };
           provision = {
@@ -302,6 +304,10 @@ in
           };
         };
       };
+
+      # the module only installs it with the client, but kanidmd is needed for
+      # admin tasks like `kanidmd domain upgrade-check` or `database backup`
+      environment.systemPackages = [ config.services.kanidm.package ];
 
       systemd.services.kanidm = {
         after = [ "acme-selfsigned-internal.${rdomain}.target" ];

@@ -140,10 +140,12 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "lanzaboote",
-    "rev": "69c7f74b872aae4f360bdd0050106e0fddfed7aa",
-    "narHash": "sha256-Yb47Gb1KlSGsedQuAqdDz/NNr9goz9PI+uCBDybN9Cs=",
-    "lastModified": 1794657966,
-    "public": true
+    "rev": "c1c5edd31802d181c8aa2c71588995d93425d650",
+    "narHash": "sha256-sr4Kfp6yaXUeyKL6n0Y8/ElcR3momIRC20HFc+LF22s=",
+    "lastModified": 1790423250,
+    "public": true,
+    "tag": "v1.2.0",
+    "version": "1.2.0"
   },
   "llm-agents": {
     "type": "github",

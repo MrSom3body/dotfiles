@@ -58,6 +58,7 @@ url = "github:nix-community/home-manager"
 
 [inputs.lanzaboote]
 url = "github:nix-community/lanzaboote"
+tag = "v{version}"
 
 [inputs.llm-agents]
 url = "github:numtide/llm-agents.nix"

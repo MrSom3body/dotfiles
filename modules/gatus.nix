@@ -89,6 +89,8 @@ in
                   alerts = [
                     {
                       type = "ntfy";
+                      # TODO re-enable once promethea is back
+                      enabled = !(builtins.elem name [ "promethea" ]);
                       failure-threshold = 2;
                       success-threshold = 1;
                     }

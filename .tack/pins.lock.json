@@ -113,9 +113,9 @@
     "type": "github",
     "owner": "NousResearch",
     "repo": "hermes-agent",
-    "rev": "fc72336501d5b7db330bf984ef57c306ae43b944",
-    "narHash": "sha256-/90oxRu/EBUqH1FjV0zdKQjX8kFwUaFcFO9elP79Phw=",
-    "lastModified": 1797175076,
+    "rev": "c69bcd99e2324974021530df293e6ff0d553e6c6",
+    "narHash": "sha256-AU7CV37oKlhzPHmhevkfOmj6ljL1LzPhzfQkqctrV4Q=",
+    "lastModified": 1797181429,
     "public": true
   },
   "home-manager": {
@@ -160,9 +160,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-index-database",
-    "rev": "8b44a868d76dad6f757029e918541b3803a3539d",
-    "narHash": "sha256-HD+gzu9E9NDrh3T5CaZiCwP5JRKhu3PpNLgGcw9EtDk=",
-    "lastModified": 1796554698,
+    "rev": "994c41041a6b4f1e58d01fe07f69a881553678e7",
+    "narHash": "sha256-hhm/mu8BU4J3NYffSz8I7B/NChaKE8M5kbU0f/xFMGY=",
+    "lastModified": 1797180189,
     "public": true
   },
   "nix-jetbrains-plugins": {

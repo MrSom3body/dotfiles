@@ -33,7 +33,6 @@ url = "github:vic/import-tree"
 url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
 patches = [
   "https://github.com/NixOS/nixpkgs/pull/601898", # planify
-  "https://github.com/NixOS/nixpkgs/pull/599005", # hyprscreenshot
 ]
 
 [inputs.nixpkgs-stable]

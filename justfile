@@ -132,4 +132,5 @@ rotate-secrets: check-secrets
 
 [group("others")]
 builder mode *args:
+    tack materialize
     nh os {{mode}} {{args}}

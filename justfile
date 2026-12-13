@@ -84,7 +84,7 @@ install hostname ip=hostname:
     chmod 600 "$KEYS_DIR/etc/ssh/ssh_host_ed25519_key"
 
     # nixos-anywhere evaluates locally, so patched pins must be in this store
-    nix develop "{{flake}}" --command tack materialize
+    nix build -f .tack _patched -o .tack/patched
 
     nix run github:nix-community/nixos-anywhere -- \
         --flake "{{flake}}#{{hostname}}" \

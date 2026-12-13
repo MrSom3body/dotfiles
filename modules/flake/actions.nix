@@ -100,7 +100,7 @@ let
     };
     materialize = {
       name = "Materialize patched pins";
-      run = "nix develop --command tack materialize";
+      run = "nix build -f .tack _patched -o .tack/patched";
     };
     nixFastBuild = flakeAttr: {
       name = "Nix build";

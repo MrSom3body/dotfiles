@@ -33,7 +33,7 @@ jobs:
         extraPullNames: nix-community
         name: som3cache
     - name: Materialize patched pins
-      run: nix develop --command tack materialize
+      run: nix build -f .tack _patched -o .tack/patched
     - env:
         CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
       name: Nix build

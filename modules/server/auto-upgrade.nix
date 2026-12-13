@@ -71,9 +71,12 @@
                 name=$(echo "$ref" | tr / -)
                 rm -f ${gcroots}/"$name" ${gcroots}/"$name"-*
 
+                # the ref may be missing, or predate tack (like a stale testing branch)
+                git cat-file -e "$ref:.tack/pins.lock.json" 2>/dev/null || continue
+
                 dir="$work/$name"
                 rm -rf "$dir" && mkdir -p "$dir"
-                git archive "$ref" .tack 2>/dev/null | tar -x -C "$dir" || continue
+                git archive "$ref" .tack | tar -x -C "$dir" || continue
 
                 paths=$(jq -r '.[] | objects | .patched.path? // empty' "$dir/.tack/pins.lock.json")
                 [ -n "$paths" ] || continue

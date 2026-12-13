@@ -232,10 +232,7 @@ in
               matrix.attrs = nixosHosts;
             };
             runs-on = "\${{ matrix.attrs.runsOn }}";
-            steps = commonSteps ++ [
-              steps.removeUnbuildable
-              (steps.nixFastBuild "\${{ matrix.attrs.output }}")
-            ];
+            steps = commonSteps ++ [ (steps.nixFastBuild "\${{ matrix.attrs.output }}") ];
           };
 
           check = {

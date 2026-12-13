@@ -39,11 +39,6 @@ url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst"
 [inputs.systems]
 url = "github:nix-systems/default-linux"
 
-# deduplication
-
-[inputs.rust-overlay]
-url = "github:oxalica/rust-overlay"
-
 # nix ecosystem
 
 [inputs.actions-nix]

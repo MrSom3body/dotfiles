@@ -157,6 +157,11 @@ in
         }
 
         {
+          name = "toml";
+          auto-format = true;
+        }
+
+        {
           name = "typescript";
           auto-format = true;
           formatter = prettier "typescript";

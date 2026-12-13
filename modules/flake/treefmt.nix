@@ -22,6 +22,7 @@
         statix.enable = true;
 
         prettier.enable = true;
+        taplo.enable = true;
       };
     };
   };

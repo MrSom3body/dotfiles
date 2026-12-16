@@ -102,6 +102,15 @@ let
       name = "Materialize patched pins";
       run = "nix build -f .tack _patched -o .tack/patched";
     };
+    materializeBase = {
+      name = "Materialize patched pins (base)";
+      run = ''
+        base="$RUNNER_TEMP/tack-base"
+        mkdir -p "$base"
+        git archive "origin/''${GITHUB_BASE_REF:-main}" .tack | tar -x -C "$base"
+        nix build -f "$base/.tack" _patched -o "$RUNNER_TEMP/patched-base"
+      '';
+    };
     nixFastBuild = flakeAttr: {
       name = "Nix build";
       run = ''
@@ -281,6 +290,7 @@ in
               matrix.attrs = nixosHosts;
             };
             steps = commonSteps ++ [
+              steps.materializeBase
               {
                 name = "Generate diff (\${{ matrix.attrs.hostname }})";
                 uses = actions.nix-diff-action;

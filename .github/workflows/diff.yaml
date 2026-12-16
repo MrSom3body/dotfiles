@@ -39,6 +39,12 @@ jobs:
         name: som3cache
     - name: Materialize patched pins
       run: nix build -f .tack _patched -o .tack/patched
+    - name: Materialize patched pins (base)
+      run: |-
+        base="$RUNNER_TEMP/tack-base"
+        mkdir -p "$base"
+        git archive "origin/${GITHUB_BASE_REF:-main}" .tack | tar -x -C "$base"
+        nix build -f "$base/.tack" _patched -o "$RUNNER_TEMP/patched-base"
     - name: Generate diff (${{ matrix.attrs.hostname }})
       uses: natsukium/nix-diff-action@98f606826342376a063160500a3ebf8664d933e9
       with:

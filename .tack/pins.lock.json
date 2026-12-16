@@ -12,7 +12,6 @@
     "home-manager": "github:nix-community/home-manager",
     "import-tree": "github:vic/import-tree",
     "lanzaboote": "github:nix-community/lanzaboote",
-    "llm-agents": "github:numtide/llm-agents.nix",
     "nix-index-database": "github:nix-community/nix-index-database",
     "nix-jetbrains-plugins": "github:nix-community/nix-jetbrains-plugins",
     "nix-minecraft": "github:Infinidoge/nix-minecraft",
@@ -146,15 +145,6 @@
     "public": true,
     "tag": "v1.2.0",
     "version": "1.2.0"
-  },
-  "llm-agents": {
-    "type": "github",
-    "owner": "numtide",
-    "repo": "llm-agents.nix",
-    "rev": "95787d2e992a3d33f8908542d1dc873c72012e02",
-    "narHash": "sha256-9rLlMG/7QfJX3/jfY4Pcw+LwRQSejqrda++hTE7+9to=",
-    "lastModified": 1797417168,
-    "public": true
   },
   "nix-index-database": {
     "type": "github",

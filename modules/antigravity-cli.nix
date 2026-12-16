@@ -1,13 +1,10 @@
-{ inputs, ... }:
 # let
 #   inherit (config.flake.meta) programs;
 # in
 {
-  flake.modules.homeManager.antigravity-cli = { pkgs, ... }: {
-    home.packages = [ inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli ];
+  flake.modules.homeManager.antigravity-cli = {
     programs.antigravity-cli = {
       enable = true;
-      package = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli;
       # settings = {
       #   model = "Gemini 3.1 Pro (High)";
       #   altScreenMode = "default";
@@ -22,7 +19,6 @@
     };
     # programs.gemini-cli = {
     #   enable = true;
-    #   package = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.gemini-cli;
     #   settings = {
     #     ui = {
     #       hideBanner = true;

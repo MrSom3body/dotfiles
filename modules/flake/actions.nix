@@ -35,7 +35,7 @@ let
   actions = {
     checkout = "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"; # v7.0.1
     nothing-but-nix = "wimpysworld/nothing-but-nix@b2574ec1cf1462bee0a34de0fb6ff11ad3c43cb2"; # v12
-    install-nix-action = "cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877"; # v32.1.0
+    install-nix-action = "cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c"; # v32.1.1
     cachix = "cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d"; # v18
     paths-filter = "dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d"; # v4.0.3
     nix-diff-action = "natsukium/nix-diff-action@98f606826342376a063160500a3ebf8664d933e9"; # v1.2.1

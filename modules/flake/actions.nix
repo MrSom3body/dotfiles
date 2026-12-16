@@ -491,6 +491,7 @@ in
             )
             steps.installNix
             steps.cachix
+            steps.materialize
             {
               name = "Regenerate workflows";
               run = "nix run .#render-workflows";

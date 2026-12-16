@@ -35,6 +35,8 @@ jobs:
         authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
         extraPullNames: nix-community
         name: som3cache
+    - name: Materialize patched pins
+      run: nix build -f .tack _patched -o .tack/patched
     - name: Regenerate workflows
       run: nix run .#render-workflows
     - name: Amend commit with regenerated workflows

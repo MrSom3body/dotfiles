@@ -54,9 +54,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "disko",
-    "rev": "6a4d8dfe4ae5803b9a16c7312cd37376afe2cdcb",
-    "narHash": "sha256-JmALrym7jFLg1smW4prFfy1QQRjbe61HKHvqlVOuNlk=",
-    "lastModified": 1797255597,
+    "rev": "a4a30114d91417e1cb2e211418eb8a952cbfd760",
+    "narHash": "sha256-VIwO+hqaTPucB9gInsZNw3VCpLr+irPc+nq6IVZhpAc=",
+    "lastModified": 1797487853,
     "public": true
   },
   "flake-parts": {
@@ -81,9 +81,9 @@
     "type": "github",
     "owner": "MrSom3body",
     "repo": "gotcha",
-    "rev": "c44d0c1be4233e4778e3af60e9edfc018d1e30a8",
-    "narHash": "sha256-dhZ0FPHQPy6RW6w4W9NU54C6B/xCp1Y+nvUL7wUb3bI=",
-    "lastModified": 1797382924,
+    "rev": "37199cc5c2f25dea16d8abbb01a6e52d665566a7",
+    "narHash": "sha256-gd0mmFo7ThXEuGt6ZjAFpd2bA/bY5LRt0ChBbLrmVsk=",
+    "lastModified": 1797475257,
     "public": true
   },
   "helix": {
@@ -112,9 +112,9 @@
     "type": "github",
     "owner": "NousResearch",
     "repo": "hermes-agent",
-    "rev": "442afe9d70fbc069a830e6c4bb652530dbf833c7",
-    "narHash": "sha256-qHP5zNnSB3GlXbJYsUhug4uGEvV0bu9HSj7RmNYVUJ0=",
-    "lastModified": 1797447893,
+    "rev": "c2f4dd97f0cc6fa264f2b5ba0effd1f0e1e3f717",
+    "narHash": "sha256-xJb23sK5pKbZJrCDSQpH4eulG3XQP0mXLhZ5aGqgiak=",
+    "lastModified": 1797498811,
     "public": true
   },
   "home-manager": {
@@ -168,9 +168,9 @@
     "type": "github",
     "owner": "Infinidoge",
     "repo": "nix-minecraft",
-    "rev": "1e76a1bde26cf375a9cf94550026cc8175d816b7",
-    "narHash": "sha256-oHlr8COT+VCntILhMZyMuen7vYheawMZ8nCAgCbx5Mw=",
-    "lastModified": 1797362221,
+    "rev": "8e3f76ea0c3706cdaef792c7056467e564e637e6",
+    "narHash": "sha256-ngNHhfqsNKIMm0EWvp92P6QMStLfl+N3Kqqcqv30j5I=",
+    "lastModified": 1797485472,
     "public": true
   },
   "nix-topology": {
@@ -260,9 +260,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "srvos",
-    "rev": "80a002bc22ff8920af7e07117b58bed65b46cc9a",
-    "narHash": "sha256-68eUkDcFW/S7ZtlzHwQtVB/RGDDwR07jUmemdH8wU8I=",
-    "lastModified": 1797215353,
+    "rev": "de20ca9108f5574d6c93e425b172fe06859bf277",
+    "narHash": "sha256-nPwbmbAVE7faS2/H28P/+GyKqEecwdtKFbgpLh4Fhfw=",
+    "lastModified": 1797474463,
     "public": true
   },
   "stylix": {

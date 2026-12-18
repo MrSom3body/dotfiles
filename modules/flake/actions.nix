@@ -44,7 +44,7 @@ let
     action-gh-release = "softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5"; # v3.0.6
     download-artifact = "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333"; # v8.0.2
     create-pull-request = "peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03"; # v8.1.4
-    create-github-app-token = "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc"; # v3.4.0
+    create-github-app-token = "actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e"; # v3.5.0
   };
 
   steps = {

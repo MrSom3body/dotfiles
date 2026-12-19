@@ -22,6 +22,7 @@ in
       rgb = color: "rgb(${color})";
       sleepCmd = osConfig.services.logind.settings.Login.HandleLidSwitch or "suspend";
       cfg = config.programs.hyprlock;
+      fingerprint = osConfig.services.fprintd.enable;
     in
     {
       options.programs.hyprlock.infoLines = lib.mkOption {
@@ -38,7 +39,7 @@ in
         settings = {
           general.hide_cursor = false;
 
-          auth.fingerprint.enabled = true;
+          auth.fingerprint.enabled = fingerprint;
 
           background = {
             blur_size = 4;
@@ -102,6 +103,15 @@ in
               valign = "bottom";
             }
           ]
+          ++ lib.optional fingerprint {
+            text = "$FPRINTPROMPT";
+            color = rgb colors.base04;
+            font_size = 14;
+            font_family = config.stylix.fonts.sansSerif.name;
+            position = "0, -125";
+            halign = "center";
+            valign = "center";
+          }
           ++ lib.imap0 (i: cmd: {
             text = "cmd[update:1000] ${cmd}";
             color = rgb colors.base05;

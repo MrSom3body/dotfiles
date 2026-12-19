@@ -16,7 +16,7 @@
     services = {
       # network discovery, mDNS
       avahi = {
-        enable = true;
+        enable = lib.mkDefault true;
         nssmdns4 = true;
         settings.publish = {
           disable-publishing = false;

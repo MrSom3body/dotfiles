@@ -57,60 +57,40 @@ let
   };
 in
 {
-  flake.modules =
-    let
-      networking = {
-        firewall =
-          let
-            firewallPorts = [
-              22000
-              21027
-            ];
-          in
-          {
-            allowedTCPPorts = firewallPorts;
-            allowedUDPPorts = firewallPorts;
-          };
-      };
-    in
-    {
-      nixos.syncthing-server = { config, ... }: {
-        inherit networking;
-
-        services = {
-          syncthing = {
-            enable = true;
-            inherit settings;
-            overrideFolders = false;
-          };
-          caddy.virtualHosts = {
-            "${
-              if builtins.isString meta.services.syncthing.domain then
-                meta.services.syncthing.domain
-              else
-                meta.services.syncthing.domain config.networking.hostName
-            }" =
-              {
-                extraConfig = ''
-                  import oauth2_routes
-                  import oauth2 admin.role
-                  reverse_proxy http://127.0.0.1:${toString meta.services.syncthing.port} {
-                    header_up Host {upstream_hostport}
-                  }
-                '';
-              };
-          };
-        };
-      };
-
-      nixos.syncthing = { inherit networking; };
-
-      homeManager.syncthing = {
-        services.syncthing = {
+  flake.modules = {
+    nixos.syncthing-server = { config, ... }: {
+      services = {
+        syncthing = {
           enable = true;
           inherit settings;
           overrideFolders = false;
         };
+        caddy.virtualHosts = {
+          "${
+            if builtins.isString meta.services.syncthing.domain then
+              meta.services.syncthing.domain
+            else
+              meta.services.syncthing.domain config.networking.hostName
+          }" =
+            {
+              extraConfig = ''
+                import oauth2_routes
+                import oauth2 admin.role
+                reverse_proxy http://127.0.0.1:${toString meta.services.syncthing.port} {
+                  header_up Host {upstream_hostport}
+                }
+              '';
+            };
+        };
       };
     };
+
+    homeManager.syncthing = {
+      services.syncthing = {
+        enable = true;
+        inherit settings;
+        overrideFolders = false;
+      };
+    };
+  };
 }

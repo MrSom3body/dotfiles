@@ -11,13 +11,13 @@
 
         settings =
           let
-            isLocked = command: "pgrep hyprlock && ${command}";
+            isLocked = command: "pgrep -x hyprlock && ${command}";
             isDischarging = command: "grep Discharging /sys/class/power_supply/BAT*/status -q && ${command}";
           in
           {
             general = {
-              lock_cmd = "pgrep hyprlock || ${lib.getExe config.programs.hyprlock.package}";
-              unlock_cmd = "pkill -SIGUSR1 hyprlock";
+              lock_cmd = "pgrep -x hyprlock || ${lib.getExe config.programs.hyprlock.package}";
+              unlock_cmd = "pkill -x -SIGUSR1 hyprlock";
               before_sleep_cmd = "loginctl lock-session";
               after_sleep_cmd = dpms "on";
             };
@@ -43,7 +43,7 @@
               }
               {
                 timeout = 120;
-                on-timeout = "pgrep hyprlock || hyprlock --grace 3";
+                on-timeout = "pgrep -x hyprlock || hyprlock --grace 3";
               }
               {
                 timeout = 140;

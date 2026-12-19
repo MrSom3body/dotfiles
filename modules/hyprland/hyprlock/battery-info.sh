@@ -1,5 +1,3 @@
-#!/usr/bin/env bash
-
 bats=(/sys/class/power_supply/BAT*)
 bat=${bats[0]}
 [[ -e "$bat" ]] || exit 0

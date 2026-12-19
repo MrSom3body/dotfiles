@@ -3,21 +3,40 @@ let
   inherit (config.flake) meta;
 in
 {
-  flake.modules.homeManager.laptop = { lib, options, ... }: {
-    # only when the hyprlock module (from the hyprland module) is loaded
-    config = lib.optionalAttrs (options.programs.hyprlock ? infoLines) {
-      programs.hyprlock.infoLines = lib.mkBefore [ "~/.config/hypr/scripts/get_battery_info.sh" ];
+  flake.modules.homeManager.laptop =
+    {
+      lib,
+      options,
+      pkgs,
+      ...
+    }:
+    let
+      battery-info = pkgs.writeShellApplication {
+        name = "hyprlock-battery-info";
+        text = builtins.readFile ./battery-info.sh;
+      };
+    in
+    {
+      # only when the hyprlock module (from the hyprland module) is loaded
+      config = lib.optionalAttrs (options.programs.hyprlock ? infoLines) {
+        programs.hyprlock.infoLines = lib.mkBefore [ (lib.getExe battery-info) ];
+      };
     };
-  };
 
   flake.modules.homeManager.hyprland =
     {
       config,
       lib,
       osConfig,
+      pkgs,
       ...
     }:
     let
+      media-info = pkgs.writeShellApplication {
+        name = "hyprlock-media-info";
+        runtimeInputs = [ pkgs.playerctl ];
+        text = builtins.readFile ./media-info.sh;
+      };
       inherit (config.lib.stylix) colors;
       rgb = color: "rgb(${color})";
       sleepCmd = osConfig.services.logind.settings.Login.HandleLidSwitch or "suspend";
@@ -32,7 +51,7 @@ in
       };
 
       config.programs.hyprlock = {
-        infoLines = [ "~/.config/hypr/scripts/get_media_info.sh" ];
+        infoLines = [ (lib.getExe media-info) ];
 
         enable = true;
 

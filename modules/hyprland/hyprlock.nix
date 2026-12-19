@@ -54,7 +54,6 @@ in
             dots_center = true;
             dots_rounding = -1;
             fade_on_empty = false;
-            fade_timeout = 1000;
             placeholder_text = "<span foreground=\"##${colors.base05}\">󰌾  Logged in as <span foreground=\"##${colors.base0D}\"><i>$USER</i></span></span>";
             hide_input = false;
             rounding = -1;
@@ -87,7 +86,7 @@ in
               valign = "top";
             }
             {
-              text = "cmd[update:43200000] echo \"$(date +\"%A, %d %B %Y\")\"";
+              text = "cmd[update:60000] echo \"$(date +\"%A, %d %B %Y\")\"";
               color = rgb colors.base05;
               font_size = 25;
               font_family = config.stylix.fonts.sansSerif.name;

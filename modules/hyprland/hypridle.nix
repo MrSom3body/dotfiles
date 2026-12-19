@@ -13,6 +13,7 @@
           let
             isLocked = command: "pgrep -x hyprlock && ${command}";
             isDischarging = command: "grep Discharging /sys/class/power_supply/BAT*/status -q && ${command}";
+            hasNoBattery = command: "ls -d /sys/class/power_supply/BAT* >/dev/null 2>&1 || ${command}";
           in
           {
             general = {
@@ -66,6 +67,12 @@
               {
                 timeout = 600;
                 on-timeout = isDischarging "systemctl ${sleepCmd}";
+              }
+
+              # If there is no battery
+              {
+                timeout = 1800;
+                on-timeout = hasNoBattery "systemctl ${sleepCmd}";
               }
             ];
           };

@@ -56,6 +56,7 @@ in
       security.acme.certs.${domain} = {
         credentialFiles."CF_DNS_API_TOKEN_FILE" = config.sops.secrets."acme-cloudflare-token".path;
         group = "kanidm-tls";
+        reloadServices = [ "kanidm.service" ];
       };
 
       services = {
@@ -310,7 +311,8 @@ in
       environment.systemPackages = [ config.services.kanidm.package ];
 
       systemd.services.kanidm = {
-        after = [ "acme-selfsigned-internal.${rdomain}.target" ];
+        wants = [ "acme-${domain}.service" ];
+        after = [ "acme-${domain}.service" ];
         serviceConfig = {
           RestartSec = "60";
           SupplementaryGroups = [ cert.group ];

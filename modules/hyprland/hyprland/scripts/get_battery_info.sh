@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 
-battery=$(cat /sys/class/power_supply/BAT*/capacity)
-battery_status=$(cat /sys/class/power_supply/BAT*/status)
+bats=(/sys/class/power_supply/BAT*)
+bat=${bats[0]}
+[[ -e "$bat" ]] || exit 0
+
+battery=$(<"$bat/capacity")
+battery_status=$(<"$bat/status")
 
 charging_icons=("󰢜" "󰂆" "󰂇" "󰂈" "󰢝" "󰂉" "󰢞" "󰂊" "󰂋" "󰂅")
 discharging_icons=("󰁺" "󰁻" "󰁼" "󰁽" "󰁾" "󰁿" "󰂀" "󰂁" "󰂂" "󰁹")

@@ -3,15 +3,36 @@ let
   inherit (config.flake) meta;
 in
 {
+  flake.modules.homeManager.laptop = { lib, options, ... }: {
+    # only when the hyprlock module (from the hyprland module) is loaded
+    config = lib.optionalAttrs (options.programs.hyprlock ? infoLines) {
+      programs.hyprlock.infoLines = lib.mkBefore [ "~/.config/hypr/scripts/get_battery_info.sh" ];
+    };
+  };
+
   flake.modules.homeManager.hyprland =
-    { config, osConfig, ... }:
+    {
+      config,
+      lib,
+      osConfig,
+      ...
+    }:
     let
       inherit (config.lib.stylix) colors;
       rgb = color: "rgb(${color})";
       sleepCmd = osConfig.services.logind.settings.Login.HandleLidSwitch or "suspend";
+      cfg = config.programs.hyprlock;
     in
     {
-      programs.hyprlock = {
+      options.programs.hyprlock.infoLines = lib.mkOption {
+        type = lib.types.listOf lib.types.str;
+        default = [ ];
+        description = "Commands whose output is shown, one per line, below the date on the lock screen.";
+      };
+
+      config.programs.hyprlock = {
+        infoLines = [ "~/.config/hypr/scripts/get_media_info.sh" ];
+
         enable = true;
 
         settings = {
@@ -75,31 +96,22 @@ in
               valign = "top";
             }
             {
-              text = "cmd[update:1000] ~/.config/hypr/scripts/get_battery_info.sh";
-              color = rgb colors.base05;
-              font_size = 18;
-              font_family = config.stylix.fonts.sansSerif.name;
-              position = "-30, -210";
-              halign = "right";
-              valign = "top";
-            }
-            {
-              text = "cmd[update:1000] ~/.config/hypr/scripts/get_media_info.sh";
-              color = rgb colors.base05;
-              font_size = 18;
-              font_family = config.stylix.fonts.sansSerif.name;
-              position = "-30, -253";
-              halign = "right";
-              valign = "top";
-            }
-            {
               text = "Suspend";
               color = rgb colors.base05;
               position = "0, 10";
               halign = "center";
               valign = "bottom";
             }
-          ];
+          ]
+          ++ lib.imap0 (i: cmd: {
+            text = "cmd[update:1000] ${cmd}";
+            color = rgb colors.base05;
+            font_size = 18;
+            font_family = config.stylix.fonts.sansSerif.name;
+            position = "-30, ${toString (-210 - 43 * i)}";
+            halign = "right";
+            valign = "top";
+          }) cfg.infoLines;
 
           shape = [
             {

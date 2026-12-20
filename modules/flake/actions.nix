@@ -60,6 +60,7 @@ let
       id = "filter";
       uses = actions.paths-filter;
       "with" = {
+        base = "\${{ github.ref_name }}";
         predicate-quantifier = "some-with-excludes";
         filters = ''
           needs_ci:

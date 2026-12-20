@@ -24,6 +24,14 @@ in
 
       systemd.services.nixos-upgrade = {
         path = [ pkgs.jq ];
+        serviceConfig = {
+          Restart = "on-failure";
+          RestartSec = "5min";
+        };
+        unitConfig = {
+          StartLimitIntervalSec = "1h";
+          StartLimitBurst = 3;
+        };
         preStart = ''
           echo "Waiting for systemd-networkd to have an online interface..."
           ${config.systemd.package}/lib/systemd/systemd-networkd-wait-online --any --dns -q

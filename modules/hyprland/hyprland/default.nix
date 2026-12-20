@@ -20,7 +20,7 @@
             "scrolling"
             "master"
           ];
-          default = "dwindle";
+          default = "scrolling";
         };
 
         config = {

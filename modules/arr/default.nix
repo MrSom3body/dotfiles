@@ -111,7 +111,7 @@ in
 
         bazarr = {
           enable = true;
-          listenPort = meta.services.bazarr.port;
+          settings.general.port = meta.services.bazarr.port;
         };
 
         prowlarr = mkArrService "prowlarr";

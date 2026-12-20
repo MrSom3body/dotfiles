@@ -90,7 +90,7 @@ install hostname ip=hostname:
         --flake "{{flake}}#{{hostname}}" \
         --target-host "root@{{ip}}" \
         --extra-files "$KEYS_DIR" \
-        --generate-hardware-config nixos-generate-config "{{flake}}/hosts/{{hostname}}/hardware-configuration.nix"
+        --generate-hardware-config nixos-generate-config "{{flake}}/modules/hosts/{{hostname}}/hardware-configuration.nix"
 
 
 [group("deploy")]

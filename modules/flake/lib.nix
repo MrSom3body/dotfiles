@@ -105,7 +105,6 @@ in
     mkSystems = {
       linux = mkNixos "x86_64-linux" "nixos";
       linux-arm = mkNixos "aarch64-linux" "nixos";
-      wsl = mkNixos "x86_64-linux" "wsl";
     };
 
     loadNixosAndHmModules =

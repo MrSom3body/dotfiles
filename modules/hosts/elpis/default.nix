@@ -5,6 +5,7 @@ let
     "workstation"
 
     "claude-code"
+    "gaming"
   ];
 in
 {

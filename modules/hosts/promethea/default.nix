@@ -15,7 +15,7 @@ in
     nixosConfigurations.promethea = flakeConfig.flake.lib.mkSystems.linux "promethea";
     modules = {
       nixos."hosts/promethea" = {
-        imports = (flakeConfig.flake.lib.loadNixosAndHmModules flakeConfig modules) ++ [
+        imports = (flakeConfig.flake.lib.loadNixosAndHmModules modules) ++ [
           inputs.nixos-hardware.nixosModules.asus-zenbook-um6702
         ];
 

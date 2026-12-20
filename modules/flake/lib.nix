@@ -107,30 +107,24 @@ in
       linux-arm = mkNixos "aarch64-linux" "nixos";
     };
 
-    loadNixosAndHmModules =
-      config: modules:
-      assert builtins.isAttrs config;
-      assert builtins.isList modules;
+    modulesFor =
+      class: names:
       let
-        checks = map (
-          module:
-          lib.throwIf (
-            !(builtins.hasAttr module config.flake.modules.nixos)
-            && !(builtins.hasAttr module config.flake.modules.homeManager)
-          ) "loadNixosAndHmModules: module '${module}' has neither a NixOS nor a Home Manager module" true
-        ) modules;
+        inherit (config.flake) modules;
+        missing = lib.filter (name: !(modules.nixos ? ${name} || modules.homeManager ? ${name})) names;
       in
-      builtins.deepSeq checks (
-        (map (module: config.flake.modules.nixos.${module} or { }) modules)
-        ++ [
-          {
-            imports = [ inputs.home-manager.nixosModules.home-manager ];
+      lib.throwIf (missing != [ ])
+        "modulesFor: ${lib.concatStringsSep ", " missing} has neither a NixOS nor a Home Manager module"
+        (map (name: modules.${class}.${name} or { }) names);
 
-            home-manager.users.karun.imports = map (
-              module: config.flake.modules.homeManager.${module} or { }
-            ) modules;
-          }
-        ]
-      );
+    loadNixosAndHmModules =
+      names:
+      config.flake.lib.modulesFor "nixos" names
+      ++ [
+        {
+          imports = [ inputs.home-manager.nixosModules.home-manager ];
+          home-manager.users.karun.imports = config.flake.lib.modulesFor "homeManager" names;
+        }
+      ];
   };
 }

@@ -27,6 +27,6 @@ in
 {
   flake = {
     nixosConfigurations.pandora = config.flake.lib.mkSystems.linux "pandora";
-    modules.nixos."hosts/pandora".imports = config.flake.lib.loadNixosAndHmModules config modules;
+    modules.nixos."hosts/pandora".imports = config.flake.lib.loadNixosAndHmModules modules;
   };
 }

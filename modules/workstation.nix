@@ -1,6 +1,6 @@
-{ lib, config, ... }:
+{ config, ... }:
 let
-  inherit (config.flake) modules;
+  inherit (config.flake.lib) modulesFor;
 
   profile = [
     "borgmatic"
@@ -30,25 +30,18 @@ let
     "smartd"
     "proton"
   ];
-
-  missing = lib.filter (name: !(modules.nixos ? ${name} || modules.homeManager ? ${name})) profile;
-  pick =
-    class:
-    lib.throwIf (missing != [ ]) "workstation: unknown modules ${toString missing}" (
-      map (name: modules.${class}.${name} or { }) profile
-    );
 in
 {
   flake.modules = {
     nixos.workstation = {
-      imports = pick "nixos";
+      imports = modulesFor "nixos" profile;
 
       security.tpm2.enable = true;
       services.tailscale.extraSetFlags = [ "--accept-routes" ];
     };
 
     homeManager.workstation = { pkgs, ... }: {
-      imports = pick "homeManager";
+      imports = modulesFor "homeManager" profile;
 
       home.packages = [
         pkgs.calibre

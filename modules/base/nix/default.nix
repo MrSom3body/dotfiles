@@ -43,7 +43,7 @@
               min-free = 128000000;
               max-free = 1000000000;
 
-              connect-timeout = 0;
+              connect-timeout = 15;
               fallback = true;
 
               warn-dirty = false;

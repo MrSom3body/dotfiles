@@ -2,35 +2,11 @@
 let
   flakeConfig = config;
   modules = [
-    "borgmatic"
-    "desktop"
-    "dev"
-    "gaming"
-    "hyprland"
-    "laptop"
-    "media"
-    "messaging"
-    "office"
-    "shell"
+    "workstation"
 
-    "adb"
-    "antigravity-cli"
-    "atuin"
-    "bluetooth"
-    "copilot-cli"
-    # "design"
-    "distrobox"
-    "emulation"
     "fingerprint"
-    "flatpak"
-    "lanzaboote"
-    "libvirtd"
-    "logitech"
-    "opentabletdriver"
-    "podman"
-    "printing"
-    "smartd"
-    "proton"
+    "gaming"
+    "laptop"
     "topology"
   ];
 in
@@ -49,22 +25,12 @@ in
         };
 
         hardware.asus.battery.chargeUpto = 80;
-        security.tpm2.enable = true;
 
-        services = {
-          tailscale.extraSetFlags = [ "--accept-routes" ];
-          beszel.agent.environment.BESZEL_AGENT_SKIP_GPU = "true"; # breaks D3 sleep on Nvidia
-        };
+        services.beszel.agent.environment.BESZEL_AGENT_SKIP_GPU = "true"; # breaks D3 sleep on Nvidia
       };
 
-      homeManager."hosts/promethea" = { pkgs, ... }: {
-        home.packages = [
-          pkgs.calibre
-          # pkgs.logseq # TODO broken due to https://github.com/NixOS/nixpkgs/issues/521305
-          pkgs.slack # eww
-        ];
+      homeManager."hosts/promethea" = {
         wayland.windowManager.hyprland = {
-          layout = "scrolling";
           settings = {
             monitor = [
               {

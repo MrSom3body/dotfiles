@@ -8,6 +8,7 @@
       fonts.fontconfig.enable = lib.mkForce true; # allow fonts to work on graphical ISOs
       stylix = {
         enable = true;
+        enableReleaseChecks = false;
         image = ../../walls/gruvbox/overgrown-city.png;
         polarity = "dark";
         base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-material-dark-medium.yaml";

@@ -13,6 +13,7 @@
         username = "karun";
         homeDirectory = "/home/karun";
         inherit (osConfig.system) stateVersion;
+        enableNixpkgsReleaseCheck = false;
       };
 
       programs.home-manager.enable = true;

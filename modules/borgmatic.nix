@@ -47,11 +47,16 @@ in
         ];
       };
 
+      programs.ssh.knownHosts.som3box = {
+        hostNames = [ "[u564683-sub1.your-storagebox.de]:23" ];
+        publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIICf9svRenC/PLKIL9nk6K/pxQgoiFC41wTNvoIncOxs";
+      };
+
       services.borgmatic = {
         enable = true;
         settings = {
           encryption_passcommand = "cat ${config.sops.secrets.borgmatic-passphrase.path}";
-          ssh_command = "ssh -i /etc/ssh/borgmatic_ed25519 -o StrictHostKeyChecking=accept-new";
+          ssh_command = "ssh -i /etc/ssh/borgmatic_ed25519";
 
           compression = "auto,zstd";
           keep_daily = 7;

@@ -1,5 +1,6 @@
 { inputs, ... }:
 let
+  comin = inputs.comin.overlays.default;
   nix-topology = inputs.nix-topology.overlays.default;
 
   modifications =
@@ -50,11 +51,17 @@ in
 {
   flake.overlays = {
     default = inputs.nixpkgs.lib.composeManyExtensions [
+      comin
       nix-topology
       modifications
       stable-packages
     ];
 
-    inherit nix-topology modifications stable-packages;
+    inherit
+      comin
+      nix-topology
+      modifications
+      stable-packages
+      ;
   };
 }

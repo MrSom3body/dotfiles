@@ -160,6 +160,10 @@ in
                 "admin.role"
                 "family.role"
               ];
+              "grimmory.access".members = [
+                "admin.role"
+                "family.role"
+              ];
               "immich.access".members = [
                 "admin.role"
                 "family.role"
@@ -204,6 +208,22 @@ in
                 basicSecretFile = config.sops.secrets.kanidm-oauth2-auth-proxy.path;
                 preferShortUsername = true;
                 scopeMaps."oauth2-proxy.access" = [
+                  "openid"
+                  "email"
+                  "profile"
+                  "groups_name"
+                ];
+              };
+              grimmory = {
+                public = true;
+                displayName = "Grimmory";
+                originUrl = [
+                  "grimmory://oauth2-callback"
+                  "${meta.services.grimmory.url}/oauth2-callback"
+                ];
+                originLanding = meta.services.grimmory.url;
+                preferShortUsername = true;
+                scopeMaps."grimmory.access" = [
                   "openid"
                   "email"
                   "profile"

@@ -150,6 +150,11 @@
       domain = "home.sndh.dev";
       group = "utils";
     };
+    grimmory = {
+      port = 6060;
+      domain = "books.sndh.dev";
+      group = "media";
+    };
     immich = {
       port = 2283;
       domain = "photos.sndh.dev";

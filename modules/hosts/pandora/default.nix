@@ -9,6 +9,7 @@ let
     "atuin-server"
     "borgmatic"
     "cloudflared"
+    "grimmory"
     "immich"
     "minecraft-server/home-server"
     "miniflux"

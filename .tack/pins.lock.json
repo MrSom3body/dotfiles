@@ -1,6 +1,7 @@
 {
   "$declared": {
     "actions-nix": "github:nialov/actions.nix",
+    "base16": "github:SenchoPens/base16.nix/75ed5e5e3fce37df22e49125181fa37899c3ccd6",
     "comin": "github:nlewo/comin",
     "disko": "github:nix-community/disko",
     "flake-parts": "github:hercules-ci/flake-parts",
@@ -39,6 +40,15 @@
     "rev": "25d2104c420cceacbf5b3935e2dd1dbfabe01d8c",
     "narHash": "sha256-TqhsEw7SheE8QPpRUiCPA4UpL6qCgRstxkR6dIFD0zs=",
     "lastModified": 1782299217,
+    "public": true
+  },
+  "base16": {
+    "type": "github",
+    "owner": "SenchoPens",
+    "repo": "base16.nix",
+    "rev": "75ed5e5e3fce37df22e49125181fa37899c3ccd6",
+    "narHash": "sha256-qcMhnL7aGAuFuutH4rq9fvAhCpJWVHLcHVZLtPctPlo=",
+    "lastModified": 1755819240,
     "public": true
   },
   "comin": {

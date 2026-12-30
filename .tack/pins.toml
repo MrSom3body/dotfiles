@@ -89,8 +89,16 @@ url = "github:Gerg-L/spicetify-nix"
 [inputs.srvos]
 url = "github:nix-community/srvos"
 
+# TODO remove when https://github.com/SenchoPens/base16.nix/pull/28 gets merged
+# newer revs use nixpkgs without declaring it as an input, which tack can't resolve
+[inputs.base16]
+url = "github:SenchoPens/base16.nix/75ed5e5e3fce37df22e49125181fa37899c3ccd6"
+
 [inputs.stylix]
 url = "github:nix-community/stylix"
+
+[inputs.stylix.follows]
+base16 = "base16"
 
 [inputs.treefmt-nix]
 url = "github:numtide/treefmt-nix"

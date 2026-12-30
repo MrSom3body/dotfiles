@@ -460,7 +460,7 @@ in
               title = "pins: update";
               body = "This PR updates the tack pins in `.tack/pins.lock.json`.";
               add-paths = ''
-                .tack/pins.lock.json
+                .tack
                 .github/workflows/*
               '';
               labels = ''

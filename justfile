@@ -25,7 +25,8 @@ up *inputs:
     set -euo pipefail
     cd {{flake}}
     tack update {{inputs}}
-    git commit -m "pins: update {{ if inputs != "" { inputs } else { "" } }}" -- .tack/pins.lock.json
+    git add .tack
+    git commit -m "pins: update {{ if inputs != "" { inputs } else { "" } }}" -- .tack
 
 [group("dev")]
 check *args:

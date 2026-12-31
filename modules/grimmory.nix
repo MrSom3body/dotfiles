@@ -45,6 +45,8 @@ in
 
       systemd.tmpfiles.rules = [
         "d ${cfg.booksDir} 0750 ${cfg.user} ${cfg.group} -"
+        "d ${cfg.booksDir}/books 0750 ${cfg.user} ${cfg.group} -"
+        "d ${cfg.booksDir}/manga 0750 ${cfg.user} ${cfg.group} -"
         "d ${cfg.bookdropDir} 0770 ${cfg.user} ${cfg.group} -"
       ];
     };

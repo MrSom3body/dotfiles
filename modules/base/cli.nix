@@ -7,6 +7,7 @@
         unzip
         # downloading
         wget
+        rsync
         ;
     };
   };

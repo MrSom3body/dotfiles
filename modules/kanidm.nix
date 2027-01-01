@@ -44,6 +44,7 @@ in
           oauth2-proxy-cookie.sopsFile = ../secrets/${hostName}/kanidm.yaml;
 
           kanidm-oauth2-immich = kanidmSecrets;
+          kanidm-oauth2-jellyfin = kanidmSecrets;
           kanidm-oauth2-miniflux = kanidmSecrets;
           kanidm-oauth2-karakeep = kanidmSecrets;
           kanidm-oauth2-wakapi = kanidmSecrets;
@@ -168,6 +169,10 @@ in
                 "admin.role"
                 "family.role"
               ];
+              "jellyfin.access".members = [
+                "admin.role"
+                "family.role"
+              ];
               "paperless.access".members = [
                 "admin.role"
                 "family.role"
@@ -246,6 +251,21 @@ in
                   "openid"
                   "email"
                   "profile"
+                ];
+              };
+              jellyfin = {
+                displayName = "Jellyfin";
+                originUrl = [
+                  "${meta.services.jellyfin.url}/sso/OID/redirect/som3sso"
+                  "${meta.services.jellyfin.url}/sso/OID/r/som3sso"
+                ];
+                originLanding = meta.services.jellyfin.url;
+                basicSecretFile = config.sops.secrets.kanidm-oauth2-jellyfin.path;
+                preferShortUsername = true;
+                scopeMaps."jellyfin.access" = [
+                  "openid"
+                  "profile"
+                  "groups_name"
                 ];
               };
               paperless = {

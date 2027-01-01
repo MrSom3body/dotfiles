@@ -43,7 +43,7 @@ let
     upload-artifact = "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"; # v7.0.2
     action-gh-release = "softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5"; # v3.1.1
     download-artifact = "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333"; # v8.0.2
-    create-pull-request = "peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77"; # v8.1.5
+    create-pull-request = "peter-evans/create-pull-request@9f65713476493cc4f5e5936bffc153e912e103d6"; # v8.1.6
     create-github-app-token = "actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e"; # v3.5.0
   };
 

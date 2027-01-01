@@ -23,6 +23,7 @@
       imports = [ inputs.comin.nixosModules.comin ];
       services.comin = {
         enable = true;
+        grpc.unix_socket_group = "wheel";
         remotes = [
           {
             name = "origin";

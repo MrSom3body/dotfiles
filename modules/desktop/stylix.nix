@@ -64,6 +64,7 @@
           firefox.profileNames = [ "default" ];
           zen-browser.profileNames = [ "default" ];
           fish.enable = false;
+          gnome.colors.enable = false;
           kitty.variant256Colors = true;
           rofi.enable = false;
           waybar = {

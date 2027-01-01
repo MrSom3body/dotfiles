@@ -195,7 +195,7 @@
             menus = [
               "rofi"
               "launcher"
-              "vicinae"
+              "vicinae-zone"
             ];
 
             notifications = [

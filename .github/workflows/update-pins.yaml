@@ -50,7 +50,7 @@ jobs:
       run: nix run .#render-workflows
     - id: create-pr
       name: Create PR
-      uses: peter-evans/create-pull-request@9f65713476493cc4f5e5936bffc153e912e103d6
+      uses: peter-evans/create-pull-request@ed93a59139395e0bda6bede05b747788823fdab4
       with:
         add-paths: |-
           .tack
